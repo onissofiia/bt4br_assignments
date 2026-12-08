@@ -1,12 +1,21 @@
-# Git Tutorial
+# the assignments for the BT4BR class
 *by Sofiya Aniskevich
 21.11.2026*
 
 ## Description of the repository and the files
 
-This is a repository for the 5th assignment for the BT4BR class, which can later be used as a reminder of Git commands.
-- **README.md** includes the explanation of the lines,that I have used during the assignment, and general information about git structure   
-- **full_script.sh** file is the full list of all of the commands I have used 
+This is a repository for the assignments for the BT4BR class, which can later be used as a reminder of Git commands.
+assignment #5:
+- **README.md** includes the explanation of the lines,that I have used during the 5th assignment, and general information about git structure   
+- **full_script.sh** file is the full list of all of the commands I have used
+assignment #6:
+- **images**
+- **assignment_6.md**
+assignment #7:
+- **assignment7.qmd**
+- **assignment7.html**
+
+# Git tutorial
 
 ## Structure of Git
 
