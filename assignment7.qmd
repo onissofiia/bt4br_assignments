@@ -1,0 +1,100 @@
+---
+title: "Assignment #7"
+date: "2026-12-08"
+date-format: long
+author:
+  name: Sofiya Aniskevich
+  affiliations:
+    id: JU
+    name: Jagiellonian University
+format:
+  html:
+    theme: darkly
+    toc: true
+    toc-depth: 6
+    toc-expand: true
+    toc-title: Contents
+    toc-location: left-body
+    smooth-scroll: true
+    anchor-sections: true
+execute:
+  echo: fenced
+---
+
+#Assignment \# 7 - working with tidyverse
+
+## Loading the tidyverse library and selected packages
+
+```{r}
+#| eval: false
+install.packages("tidyverse")
+```
+```{r}
+library(dplyr)  # data manipulation (pipe operator: "|>", "%>%")
+library(tidyr)  # pivoting, reshaping data
+```
+
+## Task 1
+
+```{r}
+# Transforming it to the longer format
+iris_longer <- iris |> mutate(id = row_number()) |> pivot_longer(cols = -c(Species, id), names_to = "Trait", values_to = "Size")
+
+print("The results")
+print(iris_longer)
+```
+
+In the pipeline I firstly load the iris dataset, then use the **mutate()** function to add a column of ids for each mesuarement, so when we do the next step our values don't mix up. Then I make the dataset long using **pitov_longer()** function, by excluding the Species and id columns and by adding traits (Sepal and Petal Width and Length) to the Trait column and the values to the Size column.
+
+## Task 2
+
+### 2.1
+
+**What is the mean length and width of the sepal and petal of each species?**
+
+```{r}
+# Creating a summary of means for each species
+iris_all_means <- iris |> group_by(Species) |> summarise(mean_sl = mean(Sepal.Length),
+                                                         mean_pl = mean(Petal.Length),
+                                                         mean_sw = mean(Sepal.Width), 
+                                                         mean_pw = mean(Petal.Width))
+print("The results")
+print(iris_all_means)
+```
+
+In the pipeline I firstly group the dataset by the Species name using the function **group_by()** to later in the summary have separate results for each species. Using **summarise()** functon I create a table of summarised data, the summary of value means for each trait.
+
+### 2.2
+
+**What is the largest and widest, petal and sepal, of virginica and versicolor species?**
+
+```{r}
+# Creating a summary for virginica and versicolor
+iris_vv <- iris |> filter(Species %in% c("virginica", "versicolor")) |> group_by(Species)|> summarise(max_pw = max(Petal.Width), 
+          max_pl = max(Petal.Length), 
+          max_sl = max(Sepal.Length), 
+          max_sw = max(Sepal.Width))
+print("The results")
+print(iris_vv)
+```
+
+Firstly I filter the dataset using **filter()** function to only leave the information about the chosen species. Then I group the data by Species and summarise it, creating collums of maximum values for each trait.
+
+### 2.3
+
+**For each species, for sepal and petal width and length, how many observations are above the mean?**
+
+```{r}
+# adding the column of means
+iris_mean <- full_join(iris, iris_all_means, by = "Species")
+# creating a summary of the values which are higher that the mean 
+amounts <- iris_mean |> group_by(Species) |> summarise(above_sl = sum(Sepal.Length > mean_sl),
+                                                       above_sw = sum(Sepal.Width  > mean_sw),
+                                                       above_pl = sum(Petal.Length > mean_pl),
+                                                       above_pw = sum(Petal.Width  > mean_pw))
+
+print("The results")
+print(amounts)
+```
+
+Firstly, I use the **full_join()** function to merge the original dataset with the mean values. As a result we get an iris dataset with additional columns (mean_sl, mean_sw, mean_pl, mean_pw), where the values are unique for each species. Then in the pipeline I group the dataset by Species to later have summarized information about the amount of rows for each trait separately, where the value of the trait is higher than the mean.
