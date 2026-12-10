@@ -20,6 +20,7 @@ assignment #7:
 
 - **assignment7.qmd**
 - **assignment7.html**
+- [Assignment 7](https://onissofiia.github.io/bt4br_assignments/assignment7.html)
 
 # Git tutorial
 
