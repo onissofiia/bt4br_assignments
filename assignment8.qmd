@@ -1,0 +1,106 @@
+---
+title: "Assignment #8"
+date: "2026-12-16"
+date-format: long
+author:
+  name: Sofiya Aniskevich
+  affiliations:
+    id: JU
+    name: Jagiellonian University
+format:
+  html:
+    theme: darkly
+    toc: true
+    toc-depth: 6
+    toc-expand: true
+    toc-title: Contents
+    toc-location: left-body
+    number-sections: true
+    link-external-icon: true
+    link-external-newwindow: true
+    embed-resources: true
+    smooth-scroll: true
+    anchor-sections: true
+execute:
+  echo: fenced
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+# Assignment #8
+
+## What question I want my graph to answer?
+
+I want my graph to clearly describe, which professions are understood as
+"prestige" based on the respondents answers. I want it to be readable
+and understandable
+
+## My data
+
+```{r}
+professions <- c("Firefighter", "Scientist", "Doctor", "Nurse", "Teacher", "Military officer", "Clergy", "Congressman", "Lawyer", "Athlete", "Journalist", "Actor")
+percentage <- c(57, 56, 53, 52, 52, 46, 40, 28, 24, 20, 18, 16)
+
+my_data <- data.frame(Profession = professions, Percentage = percentage)
+
+print(my_data)
+```
+
+## My graph
+
+Loading the libraries
+
+```{r}
+#| code-fold: true
+#| output: false
+knitr::opts_chunk$set(echo = TRUE)
+library("tidyr")
+library("dplyr")
+library("ggplot2")
+```
+
+Creating a graph
+
+```{r}
+my_plot <- ggplot(my_data, aes(x = Percentage,
+                    y = reorder(Profession, Percentage))) + # reorder sorts the professions by the values
+  geom_col(fill = "#55CFC7", width = 0.7) + # drawing bars
+  geom_text(aes(label = paste0(Percentage, "%")),
+            hjust = -0.2, size = 2.5) + # adding text to every bar
+  scale_x_continuous( # adding scale to the x axis
+    labels = scales::label_percent(scale = 1),
+    expand = expansion(mult = c(0, 0.1))) +
+  labs(
+    x = "Share of respondents",
+    y = NULL,
+    title = "Proportion of respondents who attribute \"very great prestige\"\nto the following professions",
+    caption = "Source: The Harris Poll, July 2008") +
+  theme_classic() + # setting a theme
+  theme(
+    plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+    plot.title.position = "plot",
+    axis.title.x = element_text(size = 9),
+    axis.text.x = element_text(size = 7.5),
+    plot.margin = margin(20, 30, 10, 30), # adding space around the graph
+    plot.caption = element_text(size = 7, color = "grey40", hjust = 1))
+```
+
+Saving the graph
+
+```{r}
+ggsave("professions.png",
+       plot   = my_plot,
+       width  = 16,
+       height = 10,
+       units  = "cm",
+       dpi    = 300,
+       bg     = "white")
+
+```
+
+## The result
+
+```{r}
+print(my_plot)
+```
